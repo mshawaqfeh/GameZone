@@ -1,0 +1,629 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GameZone | Play Beyond Limits</title>
+
+<style>
+:root {
+  --bg: #090b16;
+  --panel: #181b30;
+  --text: #ffffff;
+  --accent: #9455ff;
+  --secondary: #00d9ff;
+}
+body.light {
+  --bg: #edf0fa;
+  --panel: #ffffff;
+  --text: #16162b;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 20px 5%;
+  background: var(--panel);
+}
+.logo {
+  font-size: 30px;
+  font-weight: bold;
+  color: var(--accent);
+  text-shadow: 0 0 18px var(--accent);
+}
+nav a {
+  color: var(--text);
+  text-decoration: none;
+  margin: 10px;
+}
+button {
+  background: #7945df;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin: 4px;
+}
+button:hover {
+  background: #5830ac;
+  box-shadow: 0 0 14px #9455ff;
+}
+.hero {
+  text-align: center;
+  padding: 80px 20px;
+  background: radial-gradient(
+    ellipse at top, #45217a, #090b16
+  );
+  color: white;
+}
+.hero h1 {
+  font-size: clamp(40px, 8vw, 75px);
+  margin: 10px;
+}
+.hero span { color: #b88cff; }
+section { padding: 30px 5%; }
+input {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  padding: 15px;
+  width: 100%;
+  font-size: 16px;
+}
+.games {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-top: 25px;
+}
+.card {
+  background: var(--panel);
+  padding: 18px;
+  border-radius: 15px;
+  border: 1px solid #9455ff55;
+  text-align: center;
+  transition: 0.2s;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 20px #9455ff55;
+}
+.cover {
+  font-size: 75px;
+  padding: 25px;
+  background: linear-gradient(
+    135deg, #29165c, #154b77
+  );
+  border-radius: 12px;
+}
+.command {
+  background: var(--panel);
+  padding: 15px;
+  margin: 12px 0;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+code { color: #28b9c9; }
+footer {
+  padding: 30px;
+  text-align: center;
+  background: var(--panel);
+}
+dialog {
+  background: var(--panel);
+  color: var(--text);
+  border: 2px solid var(--accent);
+  border-radius: 20px;
+  text-align: center;
+  width: min(95%, 500px);
+}
+dialog::backdrop {
+  background: #000b;
+}
+#board {
+  display: grid;
+  justify-content: center;
+  gap: 6px;
+  margin: 20px auto;
+}
+.cell {
+  width: 65px;
+  height: 65px;
+  font-size: 26px;
+  margin: 0;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🎮 GameZone</div>
+  <nav>
+    <a href="#home" data-ar="الرئيسية">Home</a>
+    <a href="#games" data-ar="الألعاب">Games</a>
+    <a href="#minecraft">Minecraft</a>
+    <a href="#scores" data-ar="النتائج">High Scores</a>
+    <a href="#downloads" data-ar="التنزيلات">Downloads</a>
+  </nav>
+  <div>
+    <button onclick="toggleTheme()">🌙 / ☀️</button>
+    <button onclick="toggleLanguage()">EN / عربي</button>
+  </div>
+</header>
+
+<div class="hero" id="home">
+  <p>THE ULTIMATE GAMING ZONE</p>
+  <h1>Welcome to <span>GameZone</span></h1>
+  <p data-ar="العب ألعاباً مجانية واستمتع بالمغامرة">
+    Play free games. Explore. Have fun.
+  </p>
+  <button onclick="location.hash='games'"
+    data-ar="العب الآن">Play Now</button>
+</div>
+
+<section id="games">
+  <h2 data-ar="🎮 تصفح الألعاب">🎮 Explore Games</h2>
+
+  <input id="search" placeholder="Search games..."
+    oninput="filterGames()">
+
+  <div style="margin-top:15px">
+    <button onclick="category='all';filterGames()"
+      data-ar="الكل">All</button>
+    <button onclick="category='puzzle';filterGames()"
+      data-ar="ألغاز">Puzzle</button>
+    <button onclick="category='arcade';filterGames()"
+      data-ar="أركيد">Arcade</button>
+    <button onclick="category='strategy';filterGames()"
+      data-ar="استراتيجية">Strategy</button>
+  </div>
+
+  <div class="games">
+
+    <div class="card" data-category="strategy">
+      <div class="cover">❌⭕</div>
+      <h3 data-ar="إكس أو">Tic Tac Toe</h3>
+      <p data-ar="تحدَّ صديقك">Challenge your friend!</p>
+      <button onclick="startGame('tic')"
+        data-ar="العب">Play</button>
+    </div>
+
+    <div class="card" data-category="arcade">
+      <div class="cover">🎯</div>
+      <h3 data-ar="تحدي النقر">Click Challenge</h3>
+      <p data-ar="اختبر سرعة النقر">Test your speed!</p>
+      <button onclick="startGame('click')"
+        data-ar="العب">Play</button>
+    </div>
+
+    <div class="card" data-category="puzzle">
+      <div class="cover">🧠</div>
+      <h3 data-ar="لعبة الذاكرة">Memory Game</h3>
+      <p data-ar="اعثر على الصور المتطابقة">Find matching pairs!</p>
+      <button onclick="startGame('memory')"
+        data-ar="العب">Play</button>
+    </div>
+
+    <div class="card" data-category="puzzle">
+      <div class="cover">🔢</div>
+      <h3 data-ar="خمن الرقم">Guess the Number</h3>
+      <p data-ar="هل يمكنك تخمين الرقم؟">Can you guess it?</p>
+      <button onclick="startGame('guess')"
+        data-ar="العب">Play</button>
+    </div>
+
+  </div>
+</section>
+
+<section id="minecraft">
+  <h2 data-ar="⛏️ أوامر ماينكرافت">⛏️ Minecraft Commands</h2>
+
+  <div class="command">
+    <p>Creative Mode</p>
+    <code>/gamemode creative</code>
+    <button onclick="copyCommand(this)">Copy</button>
+  </div>
+
+  <div class="command">
+    <p>Survival Mode</p>
+    <code>/gamemode survival</code>
+    <button onclick="copyCommand(this)">Copy</button>
+  </div>
+
+  <div class="command">
+    <p>Get Diamonds</p>
+    <code>/give @p diamond 64</code>
+    <button onclick="copyCommand(this)">Copy</button>
+  </div>
+
+  <div class="command">
+    <p>Always Day</p>
+    <code>/gamerule dodaylightcycle false</code>
+    <button onclick="copyCommand(this)">Copy</button>
+  </div>
+
+  <div class="command">
+    <p>Clear Weather</p>
+    <code>/weather clear</code>
+    <button onclick="copyCommand(this)">Copy</button>
+  </div>
+
+  <div class="command">
+    <p>Get a Command Block</p>
+    <code>/give @p command_block</code>
+    <button onclick="copyCommand(this)">Copy</button>
+  </div>
+</section>
+
+<section id="scores">
+  <h2 data-ar="🏆 أفضل النتائج">🏆 Personal High Scores</h2>
+  <div class="card" id="scoreList"></div>
+</section>
+
+<section id="downloads">
+  <h2 data-ar="📥 التنزيلات">📥 Downloads</h2>
+  <div class="card">
+    <h3>GameZone Offline Edition</h3>
+    <p>Download GameZone and play offline.</p>
+    <a href="index.html" download="GameZone.html">
+      <button data-ar="تنزيل">Download</button>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <h2>🎮 GameZone</h2>
+  <p>Play Beyond Limits.</p>
+  <p>© 2026 GameZone</p>
+</footer>
+
+<dialog id="gameDialog">
+  <h2 id="gameTitle"></h2>
+  <p id="status"></p>
+  <div id="board"></div>
+  <button onclick="closeGame()">Close Game</button>
+</dialog>
+
+<script>
+let category = "all";
+let arabic = false;
+let timer;
+let gameSession = 0;
+
+const dialog = document.getElementById("gameDialog");
+const board = document.getElementById("board");
+const status = document.getElementById("status");
+
+function filterGames() {
+  const search = document.getElementById("search")
+    .value.toLowerCase();
+
+  document.querySelectorAll(".games .card")
+    .forEach(card => {
+      const matchesCategory = category === "all" ||
+        card.dataset.category === category;
+
+      card.style.display = matchesCategory &&
+        card.textContent.toLowerCase().includes(search)
+        ? "" : "none";
+    });
+}
+
+function toggleTheme() {
+  document.body.classList.toggle("light");
+  localStorage.setItem("theme",
+    document.body.classList.contains("light")
+    ? "light" : "dark");
+}
+
+if (localStorage.getItem("theme") === "light") {
+  document.body.classList.add("light");
+}
+
+function toggleLanguage() {
+  arabic = !arabic;
+  document.documentElement.lang = arabic ? "ar" : "en";
+  document.documentElement.dir = arabic ? "rtl" : "ltr";
+
+  document.querySelectorAll("[data-ar]").forEach(el => {
+    if (!el.dataset.en) el.dataset.en = el.textContent;
+    el.textContent = arabic ? el.dataset.ar : el.dataset.en;
+  });
+
+  document.getElementById("search").placeholder =
+    arabic ? "ابحث عن لعبة..." : "Search games...";
+}
+
+async function copyCommand(button) {
+  const command = button.parentElement
+    .querySelector("code").textContent;
+  try {
+    await navigator.clipboard.writeText(command);
+    button.textContent = "Copied!";
+    setTimeout(() => button.textContent = "Copy", 1200);
+  } catch {
+    prompt("Copy this command:", command);
+  }
+}
+
+function saveScore(name, score) {
+  const scores = JSON.parse(
+    localStorage.getItem("gameScores") || "{}"
+  );
+  scores[name] = Math.max(scores[name] || 0, score);
+  localStorage.setItem("gameScores", JSON.stringify(scores));
+  showScores();
+}
+
+function showScores() {
+  const scores = JSON.parse(
+    localStorage.getItem("gameScores") || "{}"
+  );
+  const entries = Object.entries(scores);
+  const list = document.getElementById("scoreList");
+  list.textContent = "";
+
+  if (!entries.length) {
+    list.textContent = "Play a game to set your first score!";
+  }
+
+  entries.sort((a,b) => b[1]-a[1]).forEach(([name,score]) => {
+    const p = document.createElement("p");
+    p.textContent = name + ": " + score;
+    list.appendChild(p);
+  });
+}
+
+function closeGame() {
+  clearInterval(timer);
+  gameSession++;
+  dialog.close();
+}
+
+dialog.addEventListener("cancel", () => {
+  clearInterval(timer);
+  gameSession++;
+});
+
+function makeButton(text, action) {
+  const button = document.createElement("button");
+  button.textContent = text;
+  button.onclick = action;
+  return button;
+}
+
+function startGame(game) {
+  clearInterval(timer);
+  gameSession++;
+  board.innerHTML = "";
+  status.textContent = "";
+  board.style.gridTemplateColumns = "1fr";
+
+  const titles = {
+    tic: "Tic Tac Toe",
+    click: "Click Challenge",
+    memory: "Memory Game",
+    guess: "Guess the Number"
+  };
+
+  document.getElementById("gameTitle").textContent =
+    titles[game];
+
+  if (!dialog.open) dialog.showModal();
+
+  if (game === "tic") ticTacToe();
+  if (game === "click") clickGame();
+  if (game === "memory") memoryGame();
+  if (game === "guess") guessGame();
+}
+
+function ticTacToe() {
+  board.style.gridTemplateColumns = "repeat(3,65px)";
+  const cells = Array(9).fill("");
+  let player = "X";
+  let finished = false;
+
+  const wins = [
+    [0,1,2],[3,4,5],[6,7,8],
+    [0,3,6],[1,4,7],[2,5,8],
+    [0,4,8],[2,4,6]
+  ];
+
+  status.textContent = "Player X's turn";
+
+  cells.forEach((_,i) => {
+    const button = makeButton("", () => {
+      if (cells[i] || finished) return;
+
+      cells[i] = player;
+      button.textContent = player;
+
+      if (wins.some(line =>
+        line.every(n => cells[n] === player))) {
+        status.textContent = "Player " + player + " wins!";
+        finished = true;
+        return;
+      }
+
+      if (cells.every(Boolean)) {
+        status.textContent = "Draw!";
+        finished = true;
+        return;
+      }
+
+      player = player === "X" ? "O" : "X";
+      status.textContent = "Player " + player + "'s turn";
+    });
+
+    button.className = "cell";
+    board.appendChild(button);
+  });
+
+  board.appendChild(makeButton("Restart",
+    () => startGame("tic")));
+}
+
+function clickGame() {
+  let score = 0;
+  let end = 0;
+
+  status.textContent = "Click Start to begin!";
+
+  const target = makeButton("CLICK!", () => {
+    if (end && Date.now() < end) score++;
+  });
+
+  target.style.height = "140px";
+  target.disabled = true;
+
+  const start = makeButton("Start", () => {
+    clearInterval(timer);
+    score = 0;
+    end = Date.now() + 10000;
+    target.disabled = false;
+    start.disabled = true;
+
+    timer = setInterval(() => {
+      const time = Math.max(0, Math.ceil(
+        (end - Date.now()) / 1000
+      ));
+
+      status.textContent =
+        "Time: " + time + " | Score: " + score;
+
+      if (Date.now() >= end) {
+        clearInterval(timer);
+        saveScore("Click Challenge", score);
+        target.disabled = true;
+        start.disabled = false;
+        status.textContent = "Final score: " + score;
+      }
+    }, 100);
+  });
+
+  board.append(start, target);
+}
+
+function memoryGame() {
+  const session = gameSession;
+  const icons = ["🚀","🎮","💎","⚡","👾","🔥"];
+  const cards = [...icons,...icons];
+
+  for (let i = cards.length-1; i > 0; i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [cards[i],cards[j]] = [cards[j],cards[i]];
+  }
+
+  board.style.gridTemplateColumns = "repeat(4,65px)";
+  let first = null;
+  let locked = false;
+  let pairs = 0;
+  let moves = 0;
+
+  status.textContent = "Find all matching pairs!";
+
+  cards.forEach((symbol,i) => {
+    const button = makeButton("?", () => {
+      if (locked || button.disabled || first?.i === i)
+        return;
+
+      button.textContent = symbol;
+
+      if (!first) {
+        first = {symbol,i,button};
+        return;
+      }
+
+      moves++;
+
+      if (first.symbol === symbol) {
+        first.button.disabled = true;
+        button.disabled = true;
+        first = null;
+        pairs++;
+
+        status.textContent = "Pairs: " + pairs + "/6";
+
+        if (pairs === 6) {
+          const score = Math.round(600/moves);
+          saveScore("Memory Game", score);
+          status.textContent = "You win! Score: " + score;
+        }
+      } else {
+        locked = true;
+        const previous = first.button;
+
+        setTimeout(() => {
+          if (session !== gameSession) return;
+          previous.textContent = "?";
+          button.textContent = "?";
+          first = null;
+          locked = false;
+        }, 700);
+      }
+    });
+
+    button.className = "cell";
+    board.appendChild(button);
+  });
+
+  board.appendChild(makeButton("Restart",
+    () => startGame("memory")));
+}
+
+function guessGame() {
+  const number = Math.floor(Math.random()*100)+1;
+  let attempts = 0;
+
+  status.textContent = "Guess a number from 1 to 100.";
+
+  const input = document.createElement("input");
+  input.type = "number";
+  input.min = 1;
+  input.max = 100;
+
+  const guess = makeButton("Guess", () => {
+    const value = Number(input.value);
+
+    if (!Number.isInteger(value) ||
+        value < 1 || value > 100) {
+      status.textContent = "Enter a number from 1 to 100.";
+      return;
+    }
+
+    attempts++;
+
+    if (value === number) {
+      const score = Math.max(1,101-attempts*5);
+      status.textContent =
+        "Correct! Attempts: " + attempts;
+      saveScore("Guess the Number", score);
+      guess.disabled = true;
+    } else {
+      status.textContent =
+        value < number ? "Too low!" : "Too high!";
+    }
+  });
+
+  board.append(input, guess,
+    makeButton("Restart", () => startGame("guess")));
+}
+
+showScores();
+</script>
+
+</body>
+</html>
